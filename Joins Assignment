@@ -1,0 +1,222 @@
+
+1. Create 2 tables like Schools and Colleges. Both the table should have enrollment_id. Based on the enrollment_id match the student in a school can join that college. The table should be as follows:
+
+School Table:
+School Name, Student name, Enrollment ID
+
+College Table:
+College Name, Student name, Enrollment ID
+
+Now use all Join queries (INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL JOIN) based on Enrollment ID.
+
+
+
+show databases;
+use education_system;
+show tables;
+create table Schools (
+    Enrollment_Id int primary key,
+    School_Name varchar(50),
+    Student_Name varchar(50)
+);
+insert into Schools(Enrollment_Id,School_Name,Student_Name) values (101, 'ABC School', 'Anitha');
+insert into Schools(Enrollment_Id,School_Name,Student_Name) values (102, 'XYZ School', 'Ravi');
+insert into Schools(Enrollment_Id,School_Name,Student_Name) values (103, 'PQR School', 'Suresh');
+insert into Schools(Enrollment_Id,School_Name,Student_Name) values (104, 'LMN School', 'Divya');
+insert into Schools(Enrollment_Id,School_Name) values (105,'CDF School');
+select * from Schools;
+
+create table Colleges (
+    Enrollment_Id int primary key,
+    College_Name varchar(50),
+    Student_Name varchar(50)
+);
+
+insert into Colleges (Enrollment_Id,College_Name,Student_Name)values (101, 'Anna University', 'Anitha');
+insert into Colleges (Enrollment_Id,College_Name,Student_Name)values (102, 'Madras University', 'Ravi');
+insert into Colleges (Enrollment_Id,College_Name,Student_Name)values (103, 'Bharathidasan University', 'John');
+insert into Colleges (Enrollment_Id,College_Name)values (104, 'Thiruvalluvar University' );
+insert into Colleges (Enrollment_Id,College_Name,Student_Name)values (105, 'Bharath University', 'Karthik');
+select * from Colleges;
+# Inner Join
+select 
+    s.Enrollment_Id,
+    s.School_Name,
+    s.Student_Name as School_Student,
+    c.College_Name,
+    c.Student_Name as College_Student
+from Schools s
+inner join Colleges c
+on s.Enrollment_Id = c.Enrollment_Id;
+
+#Left Join
+
+select 
+    s.Enrollment_Id,
+    s.School_Name,
+    s.Student_Name,
+    c.College_Name
+from Schools s
+left join Colleges c
+on s.Enrollment_Id = c.Enrollment_Id;
+
+#Right Join
+
+select 
+    c.Enrollment_Id,
+    s.School_Name,
+    c.College_Name,
+    c.Student_Name
+from Schools s
+right join Colleges c
+on s.Enrollment_Id = c.Enrollment_Id;
+
+#Full Join
+
+select
+    s.Enrollment_Id,
+    s.School_Name,
+    s.Student_Name,
+    c.College_Name
+from Schools s
+left join Colleges c
+on s.Enrollment_Id = c.Enrollment_Id
+
+union
+
+select 
+    c.Enrollment_Id,
+    s.School_Name,
+    s.Student_Name,
+    c.College_Name
+from Schools s
+right join Colleges c
+on s.Enrollment_Id = c.Enrollment_Id;
+
+
+
+
+
+OUTPUT:
+
+
+Enrollment_Id School_Name Student_Name
+101	ABC School	Anitha
+102	XYZ School	Ravi
+103	PQR School	Suresh
+104	LMN School	Divya
+105	CDF School	null
+
+
+
+Enrollment_Id College_Name Student_Name
+101	Anna University	    Anitha
+102	Madras University	Ravi
+103	Bharathidasan University John
+104	Thiruvalluvar University null	
+105	Bharath University	Karthik
+
+Inner Join
+
+Enrollment_Id School_Name   Student_Name College_Name             Student_Name
+101	      ABC School	Anitha	Anna University	               Anitha
+102	      XYZ School	Ravi	Madras University	        Ravi
+103	      PQR School	Suresh	Bharathidasan University	John
+104	      LMN School	Divya	Thiruvalluvar University	null
+105	      CDF School	null	Bharath University	        Karthik
+
+
+Left Join
+
+Enrollment_Id School_Name  Student_Name College_Name
+101	      ABC School	Anitha	Anna University
+102	      XYZ School	Ravi	Madras University
+103	      PQR School	Suresh	Bharathidasan University
+104	      LMN School	Divya	Thiruvalluvar University
+105	      CDF School	null	Bharath University
+
+
+Right Join
+
+Enrollment_Id School_Name  College_Name Student_Name
+101	ABC School	Anna University	        Anitha
+102	XYZ School	Madras University	Ravi
+103	PQR School	Bharathidasan University John
+104	LMN School	Thiruvalluvar University null	
+105	CDF School	Bharath University	Karthik
+
+Full Join
+
+Enrollment_Id School_Name  Student_Name College_Name
+101	ABC School	Anitha	Anna University
+102	XYZ School	Ravi	Madras University
+103	PQR School	Suresh	Bharathidasan University
+104	LMN School	Divya	Thiruvalluvar University
+105	CDF School	null	Bharath University
+
+
+
+2. Write a self join query for a table Products, where the product should have columns like Product ID, Product Name,Order ID. In the product name you can include some common name like powder,soap,washing liquid and map it with related product name
+
+The result should display like:
+
+Product Name        Category
+-------------------         ------------
+Medimix                     Soap
+Vim liquid                  Washing Liquid
+
+etc.,
+
+
+
+show databases;
+use shopsphere;
+create table Products (
+    Product_Id int primary key,
+    Product_Name varchar(50),
+    Order_Id int
+);
+
+insert into Products (Product_Id,Product_Name ,Order_Id ) values(1, 'Medimix', 201);
+insert into Products (Product_Id,Product_Name ,Order_Id ) values(2, 'Lux', 202);
+insert into Products (Product_Id,Product_Name ,Order_Id ) values(3, 'Vim liquid', 203);
+insert into Products (Product_Id,Product_Name ,Order_Id ) values(4, 'Surf Excel', 204);
+insert into Products (Product_Id,Product_Name ,Order_Id ) values(5, 'Soap', 301);
+insert into Products (Product_Id,Product_Name ,Order_Id ) values(6, 'Washing Liquid', 302);
+insert into Products (Product_Id,Product_Name ,Order_Id ) values(7, 'Detergent Powder', 303);
+select * from Products;
+
+select 
+    p1.Product_Name AS Product_Name,
+    p2.Product_Name AS Category
+from Products p1
+join Products p2
+on (
+    (p1.product_name like '%Medimix%' and p2.product_name = 'Soap')
+    or
+    (p1.product_name like '%Lux%' and p2.product_name = 'Soap')
+    or
+    (p1.product_name like '%Vim%' and p2.product_name = 'Washing Liquid')
+    or
+    (p1.product_name like '%Surf%' and p2.product_name = 'Detergent Powder')
+);
+
+
+
+
+OUTPUT:
+
+Product_Id Product_Name  Order_Id
+1	    Medimix	         201
+2	     Lux	         202
+3	     Vim liquid	         203
+4	      Surf Excel	204
+5	      Soap	        301
+6	   Washing Liquid	302
+7	 Detergent Powder	303
+
+Product_Name     Category
+Lux	         Soap
+Medimix	         Soap
+Vim liquid	Washing Liquid
+Surf Excel	Detergent Powder
